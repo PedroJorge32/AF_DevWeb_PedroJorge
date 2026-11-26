@@ -1,0 +1,152 @@
+h2 {
+    margin: 0 0 12px;
+    font-size: 18px;
+}
+
+.erro {
+    background: #fdecea;
+    color: #b71c1c;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.vazio {
+    color: #777;
+}
+
+/* Saldo */
+
+.resumo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.resumo span {
+    display: block;
+    font-size: 13px;
+    color: #666;
+}
+
+.resumo strong {
+    font-size: 22px;
+}
+
+/* Layout: formulário e gráfico à esquerda, lista à direita */
+
+.grade {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 16px;
+    margin-top: 16px;
+    align-items: start;
+}
+
+.coluna {
+    display: grid;
+    gap: 16px;
+}
+
+/* Formulário */
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: #555;
+}
+
+label input,
+label select {
+    display: block;
+    width: 100%;
+    margin-top: 4px;
+}
+
+.linha {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+/* Gráfico de pizza */
+
+.pizza {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    margin: 0 auto 12px;
+}
+
+.legenda {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 14px;
+}
+
+.legenda li {
+    margin: 4px 0;
+}
+
+.bolinha {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+/* Lista */
+
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th {
+    text-align: left;
+    color: #666;
+    font-weight: 500;
+    border-bottom: 1px solid #ddd;
+    padding: 6px;
+}
+
+td {
+    padding: 8px 6px;
+    border-bottom: 1px solid #eee;
+}
+
+tbody tr {
+    border-left: 4px solid transparent;
+}
+
+.dir {
+    text-align: right;
+    white-space: nowrap;
+}
+
+td button {
+    margin-left: 4px;
+}
+
+.etiqueta {
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+}
+
+@media (max-width: 800px) {
+    .grade {
+        grid-template-columns: 1fr;
+    }
+}

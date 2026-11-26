@@ -1,0 +1,141 @@
+<!-- Mensagem de erro (só aparece se a API falhar) -->
+@if (erro) {
+  <p class="erro">{{ erro }}</p>
+}
+
+
+<!-- Saldo: entradas, saídas e saldo final -->
+<section class="resumo">
+  <div class="card">
+    <span>Entradas</span>
+    <strong class="positivo">{{ totalEntradas | currency: 'BRL' }}</strong>
+  </div>
+
+  <div class="card">
+    <span>Saídas</span>
+    <strong class="negativo">{{ totalSaidas | currency: 'BRL' }}</strong>
+  </div>
+
+  <div class="card">
+    <span>Saldo</span>
+    <strong [class.positivo]="saldo >= 0" [class.negativo]="saldo < 0">
+      {{ saldo | currency: 'BRL' }}
+    </strong>
+  </div>
+</section>
+
+
+<div class="grade">
+  <div class="coluna">
+
+    <!-- Formulário de cadastro -->
+    <form class="card" #f="ngForm" (ngSubmit)="salvar()">
+      <h2>Nova movimentação</h2>
+
+      <label>Descrição
+        <input name="descricao" [(ngModel)]="form.descricao" required minlength="2" />
+      </label>
+
+      <div class="linha">
+        <label>Valor (R$)
+          <input name="valor" type="number" step="0.01" min="0.01" [(ngModel)]="form.valor" required />
+        </label>
+
+        <label>Data
+          <input name="data" type="date" [(ngModel)]="form.data" required />
+        </label>
+      </div>
+
+      <div class="linha">
+        <label>Tipo
+          <select name="tipo" [(ngModel)]="form.tipo">
+            <option value="entrada">Entrada</option>
+            <option value="saida">Saída</option>
+          </select>
+        </label>
+
+        <label>Categoria
+          <select name="categoria" [(ngModel)]="form.categoria">
+            @for (categoria of categorias; track categoria) {
+              <option [value]="categoria">{{ categoria }}</option>
+            }
+          </select>
+        </label>
+      </div>
+
+      <button type="submit" class="primario" [disabled]="f.invalid || form.valor <= 0">
+        Adicionar
+      </button>
+    </form>
+
+
+    <!-- Gráfico de pizza com os gastos por categoria (bônus) -->
+    <section class="card">
+      <h2>Gastos por categoria</h2>
+
+      @if (gastosPorCategoria.length === 0) {
+        <p class="vazio">Cadastre uma saída para ver o gráfico.</p>
+      } @else {
+        <div class="pizza" [style.background]="fundoDaPizza"></div>
+
+        <ul class="legenda">
+          @for (gasto of gastosPorCategoria; track gasto.categoria) {
+            <li>
+              <span class="bolinha" [style.background]="cor(gasto.categoria)"></span>
+              {{ gasto.categoria }}: {{ gasto.total | currency: 'BRL' }} ({{ gasto.percentual | number: '1.0-0' }}%)
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  </div>
+
+
+  <!-- Lista de movimentações com filtro por categoria -->
+  <section class="card">
+    <div class="topo">
+      <h2>Movimentações</h2>
+
+      <select [(ngModel)]="filtro">
+        <option value="">Todas as categorias</option>
+        @for (categoria of categorias; track categoria) {
+          <option [value]="categoria">{{ categoria }}</option>
+        }
+      </select>
+    </div>
+
+    @if (transacoesFiltradas.length === 0) {
+      <p class="vazio">Nenhuma movimentação encontrada.</p>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Descrição</th>
+            <th>Categoria</th>
+            <th class="dir">Valor</th>
+            <th></th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (t of transacoesFiltradas; track t._id) {
+            <tr [style.border-left-color]="cor(t.categoria)">
+              <td>{{ t.data | date: 'dd/MM/yyyy' : 'UTC' }}</td>
+              <td>{{ t.descricao }}</td>
+              <td>
+                <span class="etiqueta" [style.background]="cor(t.categoria)">{{ t.categoria }}</span>
+              </td>
+              <td class="dir" [class.positivo]="t.tipo === 'entrada'" [class.negativo]="t.tipo === 'saida'">
+                {{ t.tipo === 'saida' ? '-' : '+' }} {{ t.valor | currency: 'BRL' }}
+              </td>
+              <td class="dir">
+                <button (click)="excluir(t)">Excluir</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+</div>
